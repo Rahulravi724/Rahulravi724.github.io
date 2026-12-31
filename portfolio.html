@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Rahul Batherikal — Data Analyst / BI & SQL and Application & Tech Support professional based in Scarborough, Ontario.">
+<link rel="icon" href="data:,">
+<title>Rahul Batherikal — Data Analyst & Tech Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7f8; --surface:#ffffff; --surface2:#eaf1f2;
+    --ink:#10222e; --muted:#526874; --line:#d7e2e6;
+    --accent:#0b7a6b; --accent-ink:#ffffff; --accent-soft:#e0f2ee;
+    --navy:#0e2a3a; --navy-ink:#eef6f7; --amber:#e8a33d;
+    --shadow:0 18px 45px rgba(14,42,58,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b161d; --surface:#12232e; --surface2:#172c39;
+      --ink:#e9f2f4; --muted:#a7bcc4; --line:#24404e;
+      --accent:#2bbfa8; --accent-ink:#06231e; --accent-soft:#123b35;
+      --navy:#08141c; --navy-ink:#eef6f7; --amber:#f0b45a;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* Nav */
+  header.nav{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:16px;min-height:60px}
+  .brand{font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--ink);white-space:nowrap;padding:8px 0}
+  .brand span{color:var(--accent)}
+  nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{
+    color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;
+    padding:8px 10px;border-radius:8px;min-height:38px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{color:var(--ink);background:var(--surface2)}
+  @media(max-width:640px){
+    nav.links a.hide-sm{display:none} .brand{font-size:.95rem}
+    nav.links{flex-wrap:nowrap;gap:0} nav.links a{padding:8px 7px;font-size:.9rem}
+  }
+  @media(max-width:400px){ nav.links a[href="#experience"]{display:none} }
+  /* Hero */
+  .hero{background:var(--navy);color:var(--navy-ink);position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+    border:56px solid rgba(43,191,168,.14);pointer-events:none;
+  }
+  .hero-in{padding-top:64px;padding-bottom:56px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;position:relative;z-index:1}
+  @media(max-width:820px){ .hero-in{grid-template-columns:1fr;padding-top:44px;padding-bottom:40px;gap:28px} }
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+  h1{font-size:clamp(2.4rem,6vw,3.9rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 12px;font-weight:700}
+  .role{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:600;color:#9fd8cd;margin:0 0 18px;line-height:1.35}
+  .lede{color:#c7d9de;max-width:36rem;margin:0 0 26px;font-size:1.05rem}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;
+    font-weight:600;text-decoration:none;font-size:.98rem;border:1px solid transparent;cursor:pointer;
+    font-family:inherit;transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .hero .btn-primary{background:#2bbfa8;color:#06231e}
+  .btn-ghost{background:transparent;color:var(--navy-ink);border-color:rgba(238,246,247,.35)}
+  .btn-ghost:hover{background:rgba(238,246,247,.08)}
+  .glance{background:rgba(255,255,255,.06);border:1px solid rgba(238,246,247,.16);border-radius:16px;padding:22px;align-self:start}
+  .glance h2{font-size:.82rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9fd8cd;margin:0 0 16px}
+  .glance dl{margin:0;display:grid;gap:14px}
+  .glance dt{font-size:.82rem;color:#9db4bc;margin:0}
+  .glance dd{margin:2px 0 0;font-weight:600}
+  .avail{display:flex;align-items:flex-start;gap:8px}
+  .avail .dot{margin-top:9px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#3ddc97;flex:none}
+  /* Sections */
+  section{padding:56px 0 8px}
+  section:last-of-type{padding-bottom:56px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+  .sec-num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.9rem}
+  h2.sec{font-size:1.7rem;letter-spacing:-.02em;margin:0}
+  .sec-rule{flex:1;height:1px;background:var(--line)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+  @media(max-width:820px){ .about-grid{grid-template-columns:1fr} }
+  .about-grid p{margin:0 0 14px;color:var(--muted)}
+  .about-grid p strong{color:var(--ink)}
+  .about-grid p:last-child{margin-bottom:0}
+  h3.sub{margin:0 0 12px;font-size:1.02rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .chips li{
+    background:var(--accent-soft);color:var(--ink);border-radius:999px;
+    padding:6px 13px;font-size:.9rem;font-weight:500;
+  }
+  .note{color:var(--muted);font-size:.93rem;margin:14px 0 0}
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:720px){ .skills-grid{grid-template-columns:1fr} }
+  .skill-card h3{margin:0 0 4px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  .skill-card h3 svg{flex:none;color:var(--accent)}
+  .skill-card p{color:var(--muted);margin:0 0 16px;font-size:.94rem}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .tags li{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:5px 11px;font-size:.9rem;font-weight:500}
+  /* Projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:720px){ .proj-grid{grid-template-columns:1fr} }
+  .proj{display:flex;flex-direction:column}
+  .proj .tagline{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  .proj h3{margin:0 0 10px;font-size:1.3rem;letter-spacing:-.01em}
+  .proj p{color:var(--muted);margin:0 0 16px}
+  .proj .tags{margin-top:auto}
+  .proj-link{margin-top:18px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+  .proj-link:hover{text-decoration:underline}
+  /* Experience */
+  .timeline{display:grid;gap:20px}
+  .job-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:4px}
+  .job-head h3{margin:0;font-size:1.2rem}
+  .job-org{color:var(--accent);font-weight:600}
+  .job-when{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);white-space:nowrap}
+  @media(max-width:560px){ .job-when{margin-left:0;width:100%} }
+  .job p{color:var(--muted);margin:8px 0 0}
+  .job ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+  .job li{margin:5px 0}
+  .job li strong{color:var(--ink);font-weight:600}
+  /* Education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:820px){ .edu-grid{grid-template-columns:1fr} }
+  .edu-item{padding:16px 0;border-bottom:1px solid var(--line)}
+  .edu-item:first-of-type{padding-top:2px}
+  .edu-item:last-child{border-bottom:0;padding-bottom:2px}
+  .edu-item h4{margin:0 0 2px;font-size:1.02rem}
+  .edu-item p{margin:0;color:var(--muted);font-size:.95rem}
+  .edu-item .when{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--accent)}
+  .cert-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .cert-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
+  .cert-list li:first-child{padding-top:2px}
+  .cert-list li:last-child{border-bottom:0;padding-bottom:2px}
+  .cert-list svg{flex:none;color:var(--accent);margin-top:3px}
+  .cert-list small{display:block;color:var(--muted);font-weight:400}
+  /* Contact */
+  .contact-card{background:var(--navy);color:var(--navy-ink);border:0;text-align:left;padding:38px 34px}
+  @media(max-width:560px){ .contact-card{padding:28px 22px} }
+  .contact-card h2{margin:0 0 10px;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em}
+  .contact-card p{color:#c7d9de;margin:0 0 24px;max-width:34rem}
+  .contact-rows{display:grid;gap:12px;margin-top:26px}
+  .contact-row{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+    border-top:1px solid rgba(238,246,247,.16);padding-top:14px;
+  }
+  .contact-row .label{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#9db4bc;width:90px;flex:none}
+  .contact-row a{color:var(--navy-ink);font-weight:600;text-decoration:none;word-break:break-all;padding:6px 0}
+  .contact-row a:hover{text-decoration:underline}
+  .copy-btn{
+    margin-left:auto;background:rgba(255,255,255,.08);color:var(--navy-ink);
+    border:1px solid rgba(238,246,247,.3);border-radius:8px;padding:8px 14px;
+    font-family:inherit;font-weight:600;font-size:.9rem;cursor:pointer;min-height:38px;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.16)}
+  footer{padding:28px 0 40px;color:var(--muted);font-size:.92rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none;padding:6px 0;display:inline-block}
+  footer a:hover{color:var(--ink)}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Rahul Batherikal<span>.</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <p class="kicker">Scarborough, Ontario · Canada</p>
+      <h1>Rahul Batherikal</h1>
+      <p class="role">Data Analyst / BI &amp; SQL<br>+ Application &amp; Tech Support</p>
+      <p class="lede">Enterprise-systems experience in SQL workflows, data validation, and application support — now focused on data, BI, and support roles in the Toronto/GTA and remote across Canada.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:rahulravi724@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/rahulbatherikal-5a4091214/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/Rahulravi724" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <aside class="glance" aria-label="At a glance">
+      <h2>At a glance</h2>
+      <dl>
+        <div><dt>Availability</dt><dd class="avail"><span class="dot" aria-hidden="true"></span>Start immediately · any shift, incl. weekends</dd></div>
+        <div><dt>Location</dt><dd>Toronto / GTA · remote Ontario &amp; Canada · willing to relocate</dd></div>
+        <div><dt>Work authorization</dt><dd>Legally authorized to work in Canada — no sponsorship needed</dd></div>
+        <div><dt>Background</dt><dd>Associate Software Engineer (2021–2023) · AI &amp; Data Science graduate certificate</dd></div>
+      </dl>
+    </aside>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec" id="about-h">About</h2><span class="sec-rule"></span></div>
+    <div class="about-grid">
+      <div class="card">
+        <p>I spent <strong>September 2021 to January 2023 as an Associate Software Engineer</strong> at Se-Mentor Solutions, working with SQL workflows, Informatica MDM, Salesforce, and Oracle — validating data, troubleshooting issues, supporting applications, and handling tickets through to escalation.</p>
+        <p>I then completed an <strong>Ontario College Graduate Certificate in Artificial Intelligence &amp; Data Science</strong> at Loyalist College (2024–2025), building on a BSc in Mathematics. My focus is the work my training points to: <strong>data analysis, reporting and BI, and technical support</strong> — where careful troubleshooting and clear communication matter as much as the query itself.</p>
+      </div>
+      <div class="card">
+        <h3 class="sub">Roles I&rsquo;m looking for</h3>
+        <ul class="chips">
+          <li>Entry / junior data analyst</li>
+          <li>Reporting / BI / SQL analyst</li>
+          <li>IT support</li>
+          <li>Service desk</li>
+          <li>Technical support</li>
+          <li>Application support</li>
+          <li>Call centre support</li>
+        </ul>
+        <p class="note">Toronto/GTA or remote in Ontario/Canada. Willing to relocate, available to start immediately, and open to any shift including weekends.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec" id="skills-h">Skills</h2><span class="sec-rule"></span></div>
+    <div class="skills-grid">
+      <div class="card skill-card">
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Data &amp; BI</h3>
+        <p>Analysis, reporting, and dashboards that answer a business question.</p>
+        <ul class="tags"><li>Python</li><li>SQL</li><li>Tableau</li><li>Power BI</li><li>Excel</li><li>Reporting</li><li>scikit-learn</li></ul>
+      </div>
+      <div class="card skill-card">
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Databases &amp; ETL</h3>
+        <p>Moving, validating, and troubleshooting data in enterprise systems.</p>
+        <ul class="tags"><li>Oracle</li><li>ETL</li><li>Informatica MDM</li><li>Data validation</li><li>Database troubleshooting</li></ul>
+      </div>
+      <div class="card skill-card">
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1L3 20l1.2-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>Support &amp; systems</h3>
+        <p>Incident investigation, ticket handling, and helping users get unstuck.</p>
+        <ul class="tags"><li>Application support</li><li>Windows troubleshooting</li><li>Salesforce</li><li>UAT / regression testing</li></ul>
+      </div>
+      <div class="card skill-card">
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 4 4 0 0 0 5 19z"/></svg>Cloud</h3>
+        <p>Cloud fundamentals across the major platforms.</p>
+        <ul class="tags"><li>AWS</li><li>GCP</li><li>Microsoft Azure Fundamentals</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec" id="projects-h">Projects</h2><span class="sec-rule"></span></div>
+    <div class="proj-grid">
+      <article class="card proj">
+        <p class="tagline">Machine learning</p>
+        <h3>Flight Delay Prediction</h3>
+        <p>A machine-learning project focused on predicting flight delays — exploring the factors that contribute to delays and building a model to anticipate them.</p>
+        <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Data analysis</li></ul>
+        <a class="proj-link" href="https://github.com/Rahulravi724" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </article>
+      <article class="card proj">
+        <p class="tagline">Customer analytics</p>
+        <h3>Telecom Customer Churn Analysis</h3>
+        <p>An analysis of telecom customer churn — examining patterns in customer behaviour to understand what drives customers to leave.</p>
+        <ul class="tags"><li>Python</li><li>SQL</li><li>Reporting</li></ul>
+        <a class="proj-link" href="https://github.com/Rahulravi724" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </article>
+    </div>
+    <p class="note">More code samples live in the public <a href="https://github.com/Rahulravi724" target="_blank" rel="noopener">ML_samples</a> repository on GitHub.</p>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec" id="exp-h">Experience</h2><span class="sec-rule"></span></div>
+    <div class="timeline">
+      <article class="card job">
+        <div class="job-head">
+          <h3>Associate Software Engineer</h3>
+          <span class="job-org">Se-Mentor Solutions</span>
+          <span class="job-when">Sep 2021 – Jan 2023</span>
+        </div>
+        <ul>
+          <li><strong>SQL workflows &amp; data validation</strong> across Oracle-backed enterprise systems, checking data quality and resolving discrepancies.</li>
+          <li><strong>Application support</strong> for Informatica MDM and Salesforce environments — investigating incidents and troubleshooting user-reported issues.</li>
+          <li><strong>Ticket handling and escalation</strong>, following issues through investigation to resolution or handoff.</li>
+          <li><strong>UAT and regression testing</strong> to verify fixes and changes before release.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="edu-h">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec" id="edu-h">Education &amp; certifications</h2><span class="sec-rule"></span></div>
+    <div class="edu-grid">
+      <div class="card">
+        <h3 class="sub">Education</h3>
+        <div class="edu-item">
+          <h4>Ontario College Graduate Certificate — Artificial Intelligence &amp; Data Science</h4>
+          <p>Loyalist College</p>
+          <p class="when">Jan 2024 – Aug 2025</p>
+        </div>
+        <div class="edu-item">
+          <h4>BSc Mathematics</h4>
+          <p>Nehru Arts and Science College</p>
+          <p class="when">2017 – 2020</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="sub">Certifications</h3>
+        <ul class="cert-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Microsoft Azure Fundamentals<small>Microsoft</small></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Salesforce Administrator<small>Salesforce</small></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Technical Support Fundamentals<small>Google</small></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Introduction to AI<small>Google</small></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Maximize Productivity with AI Tools<small>Google</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="card contact-card">
+      <h2 id="contact-h">Let&rsquo;s talk about your next opening.</h2>
+      <p>I&rsquo;m available to start immediately — Toronto/GTA, remote across Ontario and Canada, or willing to relocate. The fastest way to reach me is email.</p>
+      <a class="btn btn-primary" href="mailto:rahulravi724@gmail.com?subject=Opportunity%20for%20Rahul%20Batherikal" style="background:#2bbfa8;color:#06231e">Email Rahul</a>
+      <div class="contact-rows">
+        <div class="contact-row">
+          <span class="label">Email</span>
+          <a href="mailto:rahulravi724@gmail.com">rahulravi724@gmail.com</a>
+          <button class="copy-btn" id="copy-email" type="button">Copy email</button>
+        </div>
+        <div class="contact-row">
+          <span class="label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/rahulbatherikal-5a4091214/" target="_blank" rel="noopener">linkedin.com/in/rahulbatherikal-5a4091214 ↗</a>
+        </div>
+        <div class="contact-row">
+          <span class="label">GitHub</span>
+          <a href="https://github.com/Rahulravi724" target="_blank" rel="noopener">github.com/Rahulravi724 ↗</a>
+        </div>
+        <div class="contact-row">
+          <span class="label">Location</span>
+          <span style="font-weight:600">Scarborough, ON, Canada</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Rahul Batherikal · Scarborough, ON</span>
+    <span>
+      <a href="mailto:rahulravi724@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/rahulbatherikal-5a4091214/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/Rahulravi724" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var copyBtn = document.getElementById('copy-email');
+  copyBtn.addEventListener('click', function () {
+    var email = 'rahulravi724@gmail.com';
+    function done(ok) {
+      copyBtn.textContent = ok ? 'Copied ✓' : email;
+      setTimeout(function () { copyBtn.textContent = 'Copy email'; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function(){done(true);}, function(){done(false);});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
+</script>
+</body>
+</html>
